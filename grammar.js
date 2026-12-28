@@ -8,7 +8,7 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const lua = require('@muniftanjim/tree-sitter-lua/grammar');
+import lua from '@muniftanjim/tree-sitter-lua/grammar.js';
 
 const PREC = {
   ASSIGN: 0,
@@ -80,7 +80,7 @@ function sep2(rule, sep) {
  */
 const optional_block = $ => alias(optional($._block), $.block);
 
-module.exports = grammar(lua, {
+export default grammar(lua, {
   name: 'luau',
 
   supertypes: ($, original) => original.concat([
